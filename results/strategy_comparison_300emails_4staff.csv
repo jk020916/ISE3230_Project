@@ -1,0 +1,4 @@
+Strategy,Emails Reviewed,Reviewed Risk,Risk Coverage (%),Weighted Avg Delay (min)
+FIFO,88,484,27.04,101.58
+Risk-based,107,912,50.95,36.32
+MILP,118,978,54.64,23.44
