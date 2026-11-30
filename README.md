@@ -12,19 +12,24 @@ Staff, MILP reviewed, MILP reviewed risk, MILP coverage, utilization
 4, 118, 978, 54.64%, 98.68%
 5, 156, 1260, 70.39%, 99.00%
 
-## Bundle contents
-- inputs/ise3230_emails_300_for_optimization.csv: processed optimization inputs
-- inputs/ise3230_staff_5.csv: simulated staff attributes
-- inputs/ise3230_emails_300_eval_labels.csv: labels for POST-OPTIMIZATION evaluation only
-- code/ise3230_data_prep.py: reproducible data preparation; requires raw CEAS_08.csv, pandas/numpy/scikit-learn
-- outputs/staffing_sensitivity_summary.csv: 3/4/5-staff summary
-- outputs/experiment_summary_300emails_*staff.csv: objective, runtime, dimensions
-- outputs/strategy_comparison_300emails_*staff.csv: FIFO vs risk-based vs MILP
-- outputs/staff_utilization_300emails_*staff.csv: employee utilization
-- outputs/schedule_results_300emails_*staff.csv: MILP schedules
 
-The raw CEAS_08.csv (~65MB) is not bundled. 
+## Repository Contents
+
+- `Project.ipynb`: Main Gurobi MILP implementation, optimization results, FIFO and risk-based heuristic comparisons, and staff utilization analysis.
+- `ise3230_data_prep.py`: Data preparation and risk score estimation script.
+- `Data/`: Processed optimization inputs, simulated staff data, and evaluation labels.
+- `results/`: Saved staffing sensitivity summary and FIFO, risk-based, and MILP comparison results.
+- `post_optimality/`: SciPy/HiGHS sensitivity analysis code, scenario results, and Figure 2.
+
+## Data Source
+
+The original `CEAS_08.csv` dataset (~65 MB) is not included in this repository.
 Source: https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset
+To regenerate the processed input files, place `CEAS_08.csv` in the repository's root directory and run:
+```bash
+python ise3230_data_prep.py --input CEAS_08.csv --output-dir Data
+```
+The prepared CSV files are already included in `Data/`.
 
 ## Methodological caution
 - Risk scores are estimated suspiciousness of spam/phishing labels, NOT known phishing severity or prevented losses.
